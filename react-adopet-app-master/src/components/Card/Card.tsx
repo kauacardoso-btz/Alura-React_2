@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import type { Pet } from '../../types';
 
-type CardProps = {
+interface CardProps  {
 	pet: Pet
 }
 
