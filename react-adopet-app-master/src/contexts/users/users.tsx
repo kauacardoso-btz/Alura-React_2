@@ -1,18 +1,19 @@
 import { createContext, useContext } from 'react';
 import authStorage from 'simple-auth-storage';
 import type { User, UserLoginDTO, UserRegisterDTO } from '../../types';
+import { fetchData } from '../../utils';
 
 const UsersContext = createContext<{
-	createUser: (user: UserRegisterDTO) => Promise<void>,
+	createUser: (user: UserRegisterDTO) => Promise<User | null>,
 	validateUser: (userLogin: UserLoginDTO) => Promise<User | null>,
-	updateUser: (user: User) => Promise<void>,
+	updateUser: (user: User) => Promise<User | null>,
 	getUser: () => User | null,
 	isAuthenticated: () => boolean
 	login: (UserLogin: UserLoginDTO) => Promise<User | null>
 }>({
-	createUser: async () => { },
+	createUser: async () => null,
 	validateUser: async () => null,
-	updateUser: async () => { },
+	updateUser: async () => null,
 	getUser: () => null,
 	isAuthenticated: () => false,
 	login: async () => null,
@@ -20,8 +21,7 @@ const UsersContext = createContext<{
 
 export const UsersProvider = ({ children }: { children: React.ReactNode }) => {
 	const fetchUsers = async () => {
-		const response = await fetch('http://localhost:3001/users');
-		const data = await response.json();
+		const data = await fetchData<User[]>('http://localhost:3001/users')
 		return data;
 	};
 
@@ -31,11 +31,7 @@ export const UsersProvider = ({ children }: { children: React.ReactNode }) => {
 		if (isDuplicate) {
 			throw new Error('User already exists');
 		}
-		const response = await fetch('http://localhost:3001/users', {
-			method: 'POST',
-			body: JSON.stringify(user),
-		});
-		const data = await response.json();
+		const data = await fetchData<User, UserRegisterDTO>('http://localhost:3001/users', 'POST', user)
 		const token = authStorage.generateToken(data);
 		authStorage.saveUser(data, token);
 		return data;
@@ -43,8 +39,7 @@ export const UsersProvider = ({ children }: { children: React.ReactNode }) => {
 
 	const validateUser = async (userLogin: UserLoginDTO) => {
 		const users = await fetchUsers();
-		const userFound = users.find(
-			(user: UserLoginDTO) => user.email === userLogin.email && user.password === userLogin.password);
+		const userFound = users.find((user: User) => user.email === userLogin.email);
 		if (userFound) {
 			return userFound;
 		}

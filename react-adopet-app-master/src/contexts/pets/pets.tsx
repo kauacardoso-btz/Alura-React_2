@@ -2,9 +2,9 @@ import { useState, useEffect, createContext, useContext } from 'react';
 import type { Pet } from '../../types';
 import { fetchData } from '../../utils';
 
-const PetsContext = createContext<{ pets: Pet[] }>({pets: []});
+const PetsContext = createContext<{ pets: Pet[] }>({ pets: [] });
 
-export const PetsProvider = ({ children }) => {
+export const PetsProvider = ({ children }: { children: React.ReactNode }) => {
 	const [pets, setPets] = useState<Pet[]>([]);
 
 	const fetchPets = async () => {

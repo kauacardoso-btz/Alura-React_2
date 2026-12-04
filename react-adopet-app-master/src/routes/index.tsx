@@ -7,7 +7,7 @@ import Home from '../pages/Home';
 import Contact from '../pages/Contact';
 import SignInUp from '../pages/SignInUp';
 
-const Wrapper = ({ children }) => {
+const Wrapper = ({ children }: {children: React.ReactNode}) => {
 	return (
 		<div className='flex flex-col min-h-screen bg-white'>
 			<Header />
