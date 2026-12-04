@@ -19,5 +19,6 @@ export async function fetchData<T, U = undefined>(
         throw new Error(`HTTP Error! Status: ${response.status} - ${response.text}`)
     }
 
-    return response.json()
+    const data: T = await response.json()
+    return data
 }

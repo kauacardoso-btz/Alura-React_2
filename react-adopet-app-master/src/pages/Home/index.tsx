@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useUsers } from '../../contexts/users/users.tsx';
 import { useNavigate } from 'react-router';
-import { usePets } from '../../contexts/pets/pets.jsx';
+import { usePets } from '../../contexts/pets/pets.js';
 import Card from '../../components/Card/Card.tsx';
 import type { Pet } from '../../types/index.ts';
 
