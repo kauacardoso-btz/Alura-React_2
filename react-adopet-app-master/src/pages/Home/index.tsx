@@ -1,8 +1,9 @@
-import React, { useEffect } from 'react';
-import { useUsers } from '../../contexts/users/users';
+import { useEffect } from 'react';
+import { useUsers } from '../../contexts/users/users.tsx';
 import { useNavigate } from 'react-router';
-import { usePets } from '../../contexts/pets/pets';
+import { usePets } from '../../contexts/pets/pets.jsx';
 import Card from '../../components/Card/Card.tsx';
+import type { Pet } from '../../types/index.ts';
 
 const Home = () => {
 	const navigate = useNavigate();
@@ -22,7 +23,7 @@ const Home = () => {
 			</h1>
 			{pets.length > 0 ? (
 				<div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-4'>
-					{pets.map((pet) => (
+					{pets.map((pet: Pet) => (
 						<Card key={pet.id} pet={pet} />
 					))}
 				</div>

@@ -16,3 +16,9 @@ export interface User {
     city?: string,
     about?: string
 }
+
+export type UserLoginDTO = Pick<User, 'email'> & { password: string }
+export type UserRegisterDTO = Omit<User, 'id' | 'phone' | 'city' | 'about'> & {
+    password: string;
+    confirmPassword: string
+}

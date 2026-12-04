@@ -1,7 +1,7 @@
 interface ButtonProps {
-	children: string
+	children?: string
 	onClick: () => void
-	size: 'sm' | 'lg'
+	size?: 'sm' | 'lg'
 }
 
 const Button = ({ children, onClick, size = 'lg' }: ButtonProps) => {

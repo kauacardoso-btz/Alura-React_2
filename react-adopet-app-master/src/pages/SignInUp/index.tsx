@@ -1,17 +1,18 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Button from '../../components/Button/Button';
 import { useNavigate } from 'react-router';
 import Input from '../../components/Input/Input';
 import { useUsers } from '../../contexts/users/users';
+import type { UserLoginDTO, UserRegisterDTO } from '../../types';
 
 const SignInUp = () => {
 	const { login, createUser } = useUsers();
 	const [accessMode, setAccessMode] = useState('');
-	const [loginData, setLoginData] = useState({
+	const [loginData, setLoginData] = useState<UserLoginDTO>({
 		email: '',
 		password: '',
 	});
-	const [registerData, setRegisterData] = useState({
+	const [registerData, setRegisterData] = useState<UserRegisterDTO>({
 		name: '',
 		email: '',
 		password: '',
